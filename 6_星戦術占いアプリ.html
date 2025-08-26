@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>六星占術アプリ</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:#f4f4f8; margin:0; padding:0; display:flex; justify-content:center; align-items:center; min-height:100vh;}
+    .container{background:#fff; padding:24px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.15); max-width:400px; width:100%;}
+    h1{font-size:20px; text-align:center; margin-bottom:16px;}
+    label{display:block; margin-top:12px; font-weight:600;}
+    input, select, button{width:100%; padding:8px; margin-top:4px; border-radius:8px; border:1px solid #ccc; font-size:14px;}
+    button{background:#5aa6ff; color:#fff; border:none; cursor:pointer; margin-top:16px;}
+    button:hover{background:#3f8ce0;}
+    .result{margin-top:16px; padding:12px; background:#f0f4ff; border-radius:8px; word-break:break-word;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>六星占術</h1>
+    <label for="birthday">誕生日</label>
+    <input type="date" id="birthday">
+    <label for="gender">性別</label>
+    <select id="gender">
+      <option value="male">男性</option>
+      <option value="female">女性</option>
+      <option value="other">その他</option>
+    </select>
+    <button id="fortuneBtn">占う</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const el = id => document.getElementById(id);
+
+    function calculateRokusei(birthday){
+      const birth = new Date(birthday);
+      const year = birth.getFullYear();
+      // 六星占術: 生年月日から本格的な星を算出（簡易版）
+      const rokuseiStars = ['天王星人+','天王星人-','金星人+','金星人-','火星人+','火星人-','水星人+','水星人-','木星人+','木星人-','土星人+','土星人-'];
+      return rokuseiStars[year % rokuseiStars.length];
+    }
+
+    function generateFortune(){
+      const birthday = el('birthday').value;
+      if(!birthday){ alert('誕生日を入力してください'); return;}
+      const star = calculateRokusei(birthday);
+      const fortunes = {
+        '天王星人+':'今日の運勢は絶好調！積極的に行動すると吉。恋愛運も良好。',
+        '天王星人-':'慎重に過ごすと運気安定。無理せず行動。',
+        '金星人+':'新しい挑戦に吉。金運上昇。',
+        '金星人-':'節制が吉。大きな出費は控える。',
+        '火星人+':'活発な行動で運気上昇。健康運にも注意。',
+        '火星人-':'焦らず計画的に行動することが吉。',
+        '水星人+':'冷静な判断が運を呼ぶ日。人間関係良好。',
+        '水星人-':'自分のペースを守ることが吉。無理は禁物。',
+        '木星人+':'社交運良好。積極的に人と関わると吉。',
+        '木星人-':'慎重に行動。落ち着いた一日を。',
+        '土星人+':'努力が実を結ぶ日。仕事運が上昇。',
+        '土星人-':'休養を重視。無理は避ける。'
+      };
+      el('result').innerHTML = `<strong>${star}</strong><br>${fortunes[star]}<br><br>URL化手順:<br>1. GitHubアカウント作成<br>2. 新規リポジトリ作成<br>3. このファイルを index.html としてアップロード<br>4. Settings → Pages でブランチ選択 → 保存<br>5. 数分で https://ユーザー名.github.io/リポジトリ名/ で公開`;
+    }
+
+    el('fortuneBtn').addEventListener('click', generateFortune);
+  </script>
+</body>
+</html>
